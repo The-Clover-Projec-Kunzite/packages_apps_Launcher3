@@ -61,7 +61,7 @@
     <string name="pref_suggestions_summary">For app drawer &amp; home screen suggestions</string>
 
     <!-- At a Glance -->
-    <string name="pref_show_at_a_glance_title">At a Glance</string>
-    <string name="pref_show_at_a_glance_summary">Show date and weather at the top of your home screen</string>
+    <string name="pref_show_at_a_glance_title">Resumo</string>
+    <string name="pref_show_at_a_glance_summary">Mostrar data e clima na parte superior da tela inicial</string>
 
 </resources>
