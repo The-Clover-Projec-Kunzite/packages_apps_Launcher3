@@ -371,6 +371,17 @@ constructor(@ApplicationContext private val encryptedContext: Context) {
             }
         }
 
+        @JvmField val SHOW_AT_A_GLANCE = backedUpItem("pref_show_at_a_glance", true)
+
+        @JvmStatic
+        fun isAtAGlanceEnabled(context: Context): Boolean {
+            return try {
+                get(context).get(SHOW_AT_A_GLANCE)
+            } catch (ignored: IllegalStateException) {
+                true
+            }
+        }
+
         @JvmStatic
         fun <T> backedUpItem(
             sharedPrefKey: String,

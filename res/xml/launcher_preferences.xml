@@ -100,4 +100,11 @@
         android:summary="@string/pref_show_google_now_summary"
         android:title="@string/title_show_google_app" />
 
+    <SwitchPreferenceCompat
+        android:key="pref_show_at_a_glance"
+        android:title="@string/pref_show_at_a_glance_title"
+        android:summary="@string/pref_show_at_a_glance_summary"
+        android:defaultValue="true"
+        android:persistent="true" />
+
 </androidx.preference.PreferenceScreen>

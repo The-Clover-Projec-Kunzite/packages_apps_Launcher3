@@ -724,19 +724,37 @@ public class Workspace<T extends View & PageIndicator> extends PagedView<T>
     /**
      * Initializes and binds the first page
      */
+    private final LauncherPrefChangeListener mAtAGlancePrefListener = key -> {
+        if (LauncherPrefs.SHOW_AT_A_GLANCE.getSharedPrefKey().equals(key)) {
+            updateAtAGlanceVisibility();
+        }
+    };
+
+    private void updateAtAGlanceVisibility() {
+        CellLayout firstScreen = mWorkspaceScreens.get(Workspace.FIRST_SCREEN_ID);
+        if (firstScreen == null) {
+            return;
+        }
+        View existing = firstScreen.findViewById(R.id.at_a_glance_container);
+        if (LauncherPrefs.isAtAGlanceEnabled(getContext())) {
+            if (existing == null) {
+                View atAGlance = LayoutInflater.from(getContext())
+                        .inflate(R.layout.at_a_glance_view, firstScreen, false);
+                int spanX = Math.max(1, mLauncher.getDeviceProfile().inv.numColumns);
+                com.android.launcher3.celllayout.CellLayoutLayoutParams lp =
+                        new com.android.launcher3.celllayout.CellLayoutLayoutParams(0, 0, spanX, 1);
+                lp.canReorder = false;
+                firstScreen.addViewToCellLayout(atAGlance, 0, R.id.at_a_glance_container, lp, true);
+            }
+        } else if (existing != null) {
+            firstScreen.removeView(existing);
+        }
+    }
+
     public void bindAndInitFirstWorkspaceScreen() {
         // Add the first page
         insertNewWorkspaceScreen(Workspace.FIRST_SCREEN_ID, getChildCount());
-        CellLayout firstScreen = mWorkspaceScreens.get(Workspace.FIRST_SCREEN_ID);
-        if (firstScreen != null && firstScreen.findViewById(R.id.at_a_glance_container) == null) {
-            View atAGlance = LayoutInflater.from(getContext())
-                    .inflate(R.layout.at_a_glance_view, firstScreen, false);
-            int spanX = Math.max(1, mLauncher.getDeviceProfile().inv.numColumns);
-            com.android.launcher3.celllayout.CellLayoutLayoutParams lp =
-                    new com.android.launcher3.celllayout.CellLayoutLayoutParams(0, 0, spanX, 1);
-            lp.canReorder = false;
-            firstScreen.addViewToCellLayout(atAGlance, 0, R.id.at_a_glance_container, lp, true);
-        }
+        updateAtAGlanceVisibility();
     }
 
     public void removeAllWorkspaceScreens() {
@@ -1580,6 +1598,7 @@ public class Workspace<T extends View & PageIndicator> extends PagedView<T>
 
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
+        LauncherPrefs.get(getContext()).addListener(mAtAGlancePrefListener, LauncherPrefs.SHOW_AT_A_GLANCE);
         mWallpaperOffset.setWindowToken(getWindowToken());
         computeScroll();
         mLauncher.getStateManager().addStateListener(mAccessibilityDropListener);
@@ -1588,6 +1607,7 @@ public class Workspace<T extends View & PageIndicator> extends PagedView<T>
 
     protected void onDetachedFromWindow() {
         super.onDetachedFromWindow();
+        LauncherPrefs.get(getContext()).removeListener(mAtAGlancePrefListener, LauncherPrefs.SHOW_AT_A_GLANCE);
         mWallpaperOffset.setWindowToken(null);
         mLauncher.getStateManager().removeStateListener(mAccessibilityDropListener);
         if (mLayoutTransition != null) {
