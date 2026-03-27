@@ -24,7 +24,7 @@
     <!-- Settings -->
 
     <!-- All apps themed icons -->
-    <string name="pref_themed_icons_title">Usar ícones temáticos na gaveta</string>
+    <string name="pref_themed_icons_title">Usar ícones temáticos na gaveta de aplicativos</string>
     <string name="pref_themed_icons_summary">Seguir os ícones temáticos usados na tela inicial</string>
 
     <!-- Edit workspace -->
@@ -34,8 +34,8 @@
     <string name="settings_edit_widgets_error">Não é possível adicionar widgets à tela inicial</string>
 
     <!-- Hide labels -->
-    <string name="desktop_show_labels">Mostrar nomes dos ícones na tela inicial</string>
-    <string name="drawer_show_labels">Mostrar nomes dos ícones na gaveta</string>
+    <string name="desktop_show_labels">Mostrar textos dos ícones na tela inicial</string>
+    <string name="drawer_show_labels">Mostrar textos dos ícones na gaveta de aplicativos</string>
 
     <!-- Search bar -->
     <string name="pref_show_hotseat_qsb_title">Mostrar barra de pesquisa</string>
@@ -46,7 +46,7 @@
     <string name="drawer_open_keyboard_summary">Abrir o teclado sempre que a gaveta de apps for exibida</string>
 
     <!-- Settings title to show Google Now at -1 screen on launcher. [CHAR LIMIT=50] -->
-    <string name="title_show_google_app">Mostrar app do Google</string>
+    <string name="title_show_google_app">Mostrar Feed do Google</string>
     <!-- Settings message explaining when the -1 screen is available on an LTR device. [CHAR LIMIT=100] -->
     <string name="msg_minus_one_on_left">Ao deslizar para a direita a partir da tela inicial principal</string>
     <!-- Settings message explaining when the -1 screen is available on an RTL device. [CHAR LIMIT=100] -->
@@ -58,6 +58,6 @@
 
     <!-- App suggestions -->
     <string name="pref_suggestions_title">Sugestões</string>
-    <string name="pref_suggestions_summary">Para sugestões na gaveta de apps e na tela inicial</string>
+    <string name="pref_suggestions_summary">Mostrar sugestões na gaveta de aplicativos e na tela inicial</string>
 
 </resources>
