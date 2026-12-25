@@ -727,6 +727,16 @@ public class Workspace<T extends View & PageIndicator> extends PagedView<T>
     public void bindAndInitFirstWorkspaceScreen() {
         // Add the first page
         insertNewWorkspaceScreen(Workspace.FIRST_SCREEN_ID, getChildCount());
+        CellLayout firstScreen = mWorkspaceScreens.get(Workspace.FIRST_SCREEN_ID);
+        if (firstScreen != null && firstScreen.findViewById(R.id.at_a_glance_container) == null) {
+            View atAGlance = LayoutInflater.from(getContext())
+                    .inflate(R.layout.at_a_glance_view, firstScreen, false);
+            int spanX = Math.max(1, mLauncher.getDeviceProfile().inv.numColumns);
+            com.android.launcher3.celllayout.CellLayoutLayoutParams lp =
+                    new com.android.launcher3.celllayout.CellLayoutLayoutParams(0, 0, spanX, 1);
+            lp.canReorder = false;
+            firstScreen.addViewToCellLayout(atAGlance, 0, R.id.at_a_glance_container, lp, true);
+        }
     }
 
     public void removeAllWorkspaceScreens() {
