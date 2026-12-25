@@ -19,19 +19,21 @@ import static android.view.View.MeasureSpec.EXACTLY;
 import static android.view.View.MeasureSpec.getSize;
 import static android.view.View.MeasureSpec.makeMeasureSpec;
 
-import static com.android.launcher3.Utilities.prefixTextWithIcon;
 import static com.android.launcher3.icons.IconNormalizer.ICON_VISIBLE_AREA_FACTOR;
 
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Rect;
+import android.net.Uri;
+import android.speech.RecognizerIntent;
 import android.text.Selection;
 import android.text.SpannableStringBuilder;
 import android.text.method.TextKeyListener;
 import android.util.AttributeSet;
 import android.view.KeyEvent;
 import android.view.View;
-import android.view.ViewGroup.MarginLayoutParams;
+import android.widget.ImageView;
+import android.widget.FrameLayout;
 
 import com.android.launcher3.DeviceProfile;
 import com.android.launcher3.ExtendedEditText;
@@ -52,14 +54,17 @@ import java.util.ArrayList;
 /**
  * Layout to contain the All-apps search UI.
  */
-public class AppsSearchContainerLayout extends ExtendedEditText
+public class AppsSearchContainerLayout extends FrameLayout
         implements SearchUiManager, SearchCallback<AdapterItem>,
         AllAppsStore.OnUpdateListener, Insettable {
+
+    private static final String GSA_PACKAGE = "com.google.android.googlequicksearchbox";
 
     private final ActivityContext mLauncher;
     private final AllAppsSearchBarController mSearchBarController;
     private final SpannableStringBuilder mSearchQueryBuilder;
 
+    private ExtendedEditText mSearchInput;
     private ActivityAllAppsContainerView<?> mAppsView;
 
     // The amount of pixels to shift down and overlap with the rest of the content.
@@ -84,6 +89,39 @@ public class AppsSearchContainerLayout extends ExtendedEditText
 
         mContentOverlap =
                 getResources().getDimensionPixelSize(R.dimen.all_apps_search_bar_content_overlap);
+    }
+
+    @Override
+    public void setPadding(int left, int top, int right, int bottom) {
+        float density = getResources().getDisplayMetrics().density;
+        super.setPadding(Math.round(16 * density), 0, Math.round(8 * density), 0);
+    }
+
+    @Override
+    public void setPaddingRelative(int start, int top, int end, int bottom) {
+        float density = getResources().getDisplayMetrics().density;
+        super.setPaddingRelative(Math.round(16 * density), 0, Math.round(8 * density), 0);
+    }
+
+    @Override
+    protected void onFinishInflate() {
+        super.onFinishInflate();
+        mSearchInput = findViewById(R.id.search_box_input);
+
+        ImageView gIcon = findViewById(R.id.g_icon);
+        if (gIcon != null) {
+            gIcon.setOnClickListener(v -> launchGoogleApp());
+        }
+
+        ImageView micIcon = findViewById(R.id.mic_icon);
+        if (micIcon != null) {
+            micIcon.setOnClickListener(v -> launchVoiceSearch());
+        }
+
+        ImageView lensIcon = findViewById(R.id.lens_icon);
+        if (lensIcon != null) {
+            lensIcon.setOnClickListener(v -> launchGoogleLens());
+        }
     }
 
     @Override
@@ -113,7 +151,7 @@ public class AppsSearchContainerLayout extends ExtendedEditText
                 Math.round(ICON_VISIBLE_AREA_FACTOR * dp.getWorkspaceProfile().getIconSizePx());
         int iconPadding = cellWidth - iconVisibleSize;
 
-        int myWidth = rowWidth - iconPadding + getPaddingLeft() + getPaddingRight();
+        int myWidth = rowWidth - iconPadding;
         super.onMeasure(makeMeasureSpec(myWidth, EXACTLY), heightMeasureSpec);
     }
 
@@ -128,7 +166,6 @@ public class AppsSearchContainerLayout extends ExtendedEditText
         int expectedLeft = parent.getPaddingLeft() + (availableWidth - myWidth) / 2;
         int shift = expectedLeft - left;
         setTranslationX(shift);
-
         offsetTopAndBottom(mContentOverlap);
     }
 
@@ -137,7 +174,7 @@ public class AppsSearchContainerLayout extends ExtendedEditText
         mAppsView = appsView;
         mSearchBarController.initialize(
                 new DefaultAppSearchAlgorithm(getContext(), mLauncher.getUiExecutor(), true),
-                this, mLauncher, this);
+                mSearchInput, mLauncher, this);
     }
 
     @Override
@@ -157,7 +194,7 @@ public class AppsSearchContainerLayout extends ExtendedEditText
 
     @Override
     public boolean isSearchQueryEmpty() {
-        String query = Utilities.trim(getEditableText().toString());
+        String query = Utilities.trim(mSearchInput.getEditableText().toString());
         return query.isEmpty();
     }
 
@@ -171,8 +208,8 @@ public class AppsSearchContainerLayout extends ExtendedEditText
             final boolean isKeyNotWhitespace = unicodeChar > 0 &&
                     !Character.isWhitespace(unicodeChar) && !Character.isSpaceChar(unicodeChar);
             if (isKeyNotWhitespace) {
-                boolean gotKey = TextKeyListener.getInstance().onKeyDown(this, mSearchQueryBuilder,
-                        event.getKeyCode(), event);
+                boolean gotKey = TextKeyListener.getInstance().onKeyDown(
+                        mSearchInput, mSearchQueryBuilder, event.getKeyCode(), event);
                 if (gotKey && mSearchQueryBuilder.length() > 0) {
                     mSearchBarController.focusSearchField();
                 }
@@ -212,7 +249,58 @@ public class AppsSearchContainerLayout extends ExtendedEditText
 
     @Override
     public ExtendedEditText getEditText() {
-        return this;
+        return mSearchInput;
+    }
+
+    private void launchGoogleApp() {
+        try {
+            Intent intent = getContext().getPackageManager().getLaunchIntentForPackage(GSA_PACKAGE);
+            if (intent != null) {
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                getContext().startActivity(intent);
+                return;
+            }
+        } catch (Exception ignored) {
+        }
+        try {
+            Intent fallback = new Intent(Intent.ACTION_ASSIST);
+            fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(fallback);
+        } catch (Exception ignored) {
+        }
+    }
+
+    private void launchVoiceSearch() {
+        try {
+            Intent intent = new Intent(Intent.ACTION_VOICE_ASSIST);
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(intent);
+        } catch (Exception e) {
+            try {
+                Intent fallback = new Intent(RecognizerIntent.ACTION_WEB_SEARCH);
+                fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                getContext().startActivity(fallback);
+            } catch (Exception ignored) {
+            }
+        }
+    }
+
+    private void launchGoogleLens() {
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("googleapp://lens"));
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(intent);
+            return;
+        } catch (Exception ignored) {
+        }
+        try {
+            Intent comp = new Intent(Intent.ACTION_VIEW, Uri.parse("googleapp://lens"));
+            comp.setClassName(GSA_PACKAGE,
+                    "com.google.android.apps.search.lens.deeplink.LensDeeplink");
+            comp.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(comp);
+        } catch (Exception ignored) {
+        }
     }
 
     private void privateSpaceQuery() {

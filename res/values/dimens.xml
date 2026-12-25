@@ -111,12 +111,12 @@
     <dimen name="min_page_snap_velocity">1500dp</dimen>
 
     <!-- All Apps -->
-    <dimen name="all_apps_search_bar_field_height">52dp</dimen>
+    <dimen name="all_apps_search_bar_field_height">48dp</dimen>
     <!-- all_apps_search_bar_field_height / 2 -->
-    <dimen name="all_apps_search_bar_content_overlap">26dp</dimen>
+    <dimen name="all_apps_search_bar_content_overlap">28dp</dimen>
     <!-- affects padding above apps lists when tabs and floating header rows are not visible -->
     <!-- (always affects padding above search results) -->
-    <dimen name="all_apps_search_bar_bottom_padding">42dp</dimen>
+    <dimen name="all_apps_search_bar_bottom_padding">52dp</dimen>
     <!-- margin adjustment for layout relative to bottom of search container -->
     <!-- if the search container is obscuring things, try adjusting this -->
     <dimen name="all_apps_search_bar_bottom_adjustment">-6dp</dimen>
@@ -142,7 +142,7 @@
     <dimen name="all_apps_tabs_focus_border">3dp</dimen>
     <dimen name="all_apps_tabs_focus_padding">2dp</dimen>
     <dimen name="all_apps_tabs_margin_top">8dp</dimen>
-    <dimen name="all_apps_divider_height">2dp</dimen>
+    <dimen name="all_apps_divider_height">1dp</dimen>
     <dimen name="all_apps_divider_width">128dp</dimen>
     <dimen name="all_apps_content_fade_in_offset">150dp</dimen>
     <dimen name="all_apps_tip_bottom_margin">8dp</dimen>
@@ -161,7 +161,7 @@
     <dimen name="arrow_toast_arrow_height">10dp</dimen>
     <dimen name="arrow_toast_text_size">14sp</dimen>
 
-    <dimen name="all_apps_divider_margin_vertical">8dp</dimen>
+    <dimen name="all_apps_divider_margin_vertical">4dp</dimen>
 
     <!-- Floating action button inside work tab to toggle work profile -->
     <dimen name="work_fab_height">56dp</dimen>
