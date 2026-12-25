@@ -166,11 +166,6 @@ public class AllAppsState extends LauncherState {
 
     @Override
     public ScrimColors getWorkspaceScrimColor(Launcher launcher) {
-        if (Flags.allAppsSurface()) {
-            // No scrim.
-            return super.getWorkspaceScrimColor(launcher);
-        }
-        int backgroundColor = Themes.getAttrColor(launcher, R.attr.allAppsScrimColor);
-        return new ScrimColors(backgroundColor, /* foregroundColor */ Color.TRANSPARENT);
+        return new ScrimColors(Color.TRANSPARENT, Color.TRANSPARENT);
     }
 }

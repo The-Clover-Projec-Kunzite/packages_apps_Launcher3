@@ -316,10 +316,12 @@ public class ActivityAllAppsContainerView<T extends Context & ActivityContext>
 
         int layerFg = getContext().getColor(R.color.blur_shade_panel_fg);
         int layerBg = getContext().getColor(R.color.blur_shade_panel_bg);
-        mBottomSheetBackgroundColorOverBlur = ColorUtils.compositeColors(layerFg, layerBg);
-        mBottomSheetBackgroundColorBlurFallback = getContext().getColor(
-                Utilities.isDarkTheme(getContext()) ? android.R.color.system_accent2_800
-                        : android.R.color.system_accent2_200);
+        boolean isDark = Utilities.isDarkTheme(getContext());
+        mBottomSheetBackgroundColorOverBlur = isDark ? 0x8050545C : 0x80F2F4F8;
+        int monetBg = getContext().getColor(
+                isDark ? android.R.color.system_accent2_800
+                       : android.R.color.system_accent2_200);
+        mBottomSheetBackgroundColorBlurFallback = ColorUtils.setAlphaComponent(monetBg, 215);
 
         mSearchUiManager.initializeSearch(this);
         if (useModelRepositoryBinding()) {
