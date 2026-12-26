@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="drawer_qsb_icon">@android:color/system_accent1_100</color>
+    <color name="drawer_g_1">@android:color/system_accent1_10</color>
+    <color name="drawer_g_2">@android:color/system_accent1_200</color>
+    <color name="drawer_g_3">@android:color/system_accent3_100</color>
+    <color name="drawer_g_4">@android:color/system_accent1_400</color>
+</resources>

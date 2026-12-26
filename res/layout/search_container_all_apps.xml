@@ -11,10 +11,10 @@
 
     <ImageView
         android:id="@+id/g_icon"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
+        android:layout_width="23dp"
+        android:layout_height="23dp"
         android:layout_gravity="start|center_vertical"
-        android:layout_marginStart="12dp"
+        android:layout_marginStart="14dp"
         android:contentDescription="@string/all_apps_search_bar_hint"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_super_g_color" />
@@ -24,8 +24,8 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_gravity="center_vertical"
-        android:layout_marginStart="44dp"
-        android:layout_marginEnd="84dp"
+        android:layout_marginStart="46dp"
+        android:layout_marginEnd="96dp"
         android:background="@android:color/transparent"
         android:focusableInTouchMode="true"
         android:gravity="center_vertical"
@@ -44,10 +44,10 @@
         android:layout_width="34dp"
         android:layout_height="34dp"
         android:layout_gravity="end|center_vertical"
-        android:layout_marginEnd="46dp"
+        android:layout_marginEnd="59dp"
         android:background="?android:attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/all_apps_search_bar_hint"
-        android:padding="6dp"
+        android:padding="4dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_qsb_mic" />
 
@@ -56,10 +56,10 @@
         android:layout_width="34dp"
         android:layout_height="34dp"
         android:layout_gravity="end|center_vertical"
-        android:layout_marginEnd="6dp"
+        android:layout_marginEnd="11dp"
         android:background="?android:attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/all_apps_search_bar_hint"
-        android:padding="6dp"
+        android:padding="3dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_qsb_lens" />
 

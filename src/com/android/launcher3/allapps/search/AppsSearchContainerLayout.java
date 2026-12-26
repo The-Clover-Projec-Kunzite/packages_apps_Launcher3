@@ -45,6 +45,7 @@ import com.android.launcher3.allapps.AllAppsStore;
 import com.android.launcher3.allapps.BaseAllAppsAdapter.AdapterItem;
 import com.android.launcher3.allapps.PrivateProfileManager;
 import com.android.launcher3.allapps.SearchUiManager;
+import com.android.launcher3.graphics.ThemeManager;
 import com.android.launcher3.search.SearchCallback;
 import com.android.launcher3.util.ApiWrapper;
 import com.android.launcher3.views.ActivityContext;
@@ -129,6 +130,7 @@ public class AppsSearchContainerLayout extends FrameLayout
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         mAppsView.getAppsStore().addUpdateListener(this);
+        updateGIcon();
     }
 
     @Override
@@ -181,6 +183,7 @@ public class AppsSearchContainerLayout extends FrameLayout
     @Override
     public void onAppsUpdated() {
         mSearchBarController.refreshSearchResult();
+        updateGIcon();
     }
 
     @Override
@@ -251,6 +254,15 @@ public class AppsSearchContainerLayout extends FrameLayout
     @Override
     public ExtendedEditText getEditText() {
         return mSearchInput;
+    }
+
+    private void updateGIcon() {
+        ImageView gIcon = findViewById(R.id.g_icon);
+        if (gIcon == null) return;
+        boolean themed = ThemeManager.INSTANCE.get(getContext()).isMonoThemeEnabled();
+        gIcon.setImageResource(themed
+                ? R.drawable.ic_super_g_color
+                : R.drawable.ic_super_g_multicolor);
     }
 
     private void launchGoogleApp() {
