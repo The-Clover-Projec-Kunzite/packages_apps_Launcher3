@@ -77,7 +77,7 @@ public class FloatingIconView extends FrameLayout implements
     private static long sFetchIconId = 0;
     private static long sRecycledFetchIconId = sFetchIconId;
 
-    public static final float SHAPE_PROGRESS_DURATION = 0.22f;
+    public static final float SHAPE_PROGRESS_DURATION = 0.10f;
     private static final RectF sTmpRectF = new RectF();
 
     private Runnable mEndRunnable;
