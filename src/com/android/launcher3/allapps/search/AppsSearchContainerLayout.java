@@ -107,9 +107,6 @@ public class AppsSearchContainerLayout extends FrameLayout
     protected void onFinishInflate() {
         super.onFinishInflate();
         if (getBackground() != null) getBackground().mutate().setAlpha(75);
-        if (getBackground() != null) {
-            getBackground().mutate().setAlpha(200);
-        }
         mSearchInput = findViewById(R.id.search_box_input);
 
         ImageView gIcon = findViewById(R.id.g_icon);
@@ -291,18 +288,15 @@ public class AppsSearchContainerLayout extends FrameLayout
 
     private void launchGoogleLens() {
         try {
-            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("googleapp://lens"));
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            getContext().startActivity(intent);
-            return;
-        } catch (Exception ignored) {
-        }
-        try {
-            Intent comp = new Intent(Intent.ACTION_VIEW, Uri.parse("googleapp://lens"));
-            comp.setClassName(GSA_PACKAGE,
-                    "com.google.android.apps.search.lens.deeplink.LensDeeplink");
-            comp.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            getContext().startActivity(comp);
+            Intent lensIntent = new Intent();
+            lensIntent.setAction(Intent.ACTION_VIEW)
+                    .setComponent(new android.content.ComponentName(
+                            GSA_PACKAGE,
+                            "com.google.android.apps.search.lens.LensExportedActivity"))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    .setData(Uri.parse("google://lens"))
+                    .putExtra("LensHomescreenShortcut", true);
+            getContext().startActivity(lensIntent);
         } catch (Exception ignored) {
         }
     }
