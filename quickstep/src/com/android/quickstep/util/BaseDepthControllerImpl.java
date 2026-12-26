@@ -259,7 +259,7 @@ public class BaseDepthControllerImpl<
         int previousBlur = mCurrentBlur;
         int newBlur = shouldBlur() ? (int) (blurAmount * mMaxBlurRadius) : 0;
         int delta = Math.abs(newBlur - previousBlur);
-        if (skipSimilarBlur && delta < Utilities.dpToPx(1) && newBlur != 0 && previousBlur != 0
+        if (skipSimilarBlur && delta < Utilities.dpToPx(4) && newBlur != 0 && previousBlur != 0
                 && blurAmount != 1f) {
             if (DEBUG) {
                 Log.v(TAG, "Skipping small blur delta. newBlur: " + newBlur + " previousBlur: "
