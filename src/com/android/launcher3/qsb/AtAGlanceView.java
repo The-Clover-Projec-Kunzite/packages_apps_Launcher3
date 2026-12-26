@@ -91,6 +91,18 @@ public class AtAGlanceView extends LinearLayout {
         stopSmartspace();
     }
 
+    @Override
+    protected void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        if (visibility == View.VISIBLE && mSmartspaceSession != null) {
+            updateDate();
+            try {
+                mSmartspaceSession.requestSmartspaceUpdate();
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
     private void updateDate() {
         if (mDateView == null) return;
         Locale locale = Locale.getDefault();
