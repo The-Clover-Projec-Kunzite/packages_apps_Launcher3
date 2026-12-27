@@ -373,6 +373,16 @@ public class LauncherPreviewRenderer extends BaseContext
                 .forEach(this::inflateAndAdd);
         populateHotseatPredictions(itemIdMap);
 
+        CellLayout firstScreen = mWorkspaceScreens.get(Workspace.FIRST_SCREEN_ID);
+        if (firstScreen != null && LauncherPrefs.isAtAGlanceEnabled(this)) {
+            View atAGlance = mHomeElementInflater.inflate(
+                    R.layout.at_a_glance_view, firstScreen, false);
+            int spanX = Math.max(1, mDp.inv.numColumns);
+            com.android.launcher3.celllayout.CellLayoutLayoutParams lp = new com.android.launcher3.celllayout.CellLayoutLayoutParams(0, 0, spanX, 1);
+            lp.canReorder = false;
+            firstScreen.addViewToCellLayout(atAGlance, 0, R.id.at_a_glance_container, lp, true);
+        }
+
         measureAndLayoutRootView();
         dispatchVisibilityAggregated(mRootView, true);
         measureAndLayoutRootView();
