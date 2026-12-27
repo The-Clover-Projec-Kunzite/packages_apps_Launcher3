@@ -142,7 +142,8 @@ public abstract class ArrowPopup<T extends ActivityContext> extends AbstractFloa
 
         // Initialize arrow view
         final Resources resources = getResources();
-        mArrowColor = getContext().getColor(R.color.materialColorSurfaceContainer);
+        int surfaceEffect1 = getContext().getColor(R.color.customColorSurfaceEffect1);
+        mArrowColor = surfaceEffect1;
         mChildContainerMargin = resources.getDimensionPixelSize(R.dimen.popup_margin);
         mArrowWidth = resources.getDimensionPixelSize(R.dimen.popup_arrow_width);
         mArrowHeight = resources.getDimensionPixelSize(R.dimen.popup_arrow_height);
@@ -155,7 +156,7 @@ public abstract class ArrowPopup<T extends ActivityContext> extends AbstractFloa
 
         int smallerRadius = resources.getDimensionPixelSize(R.dimen.popup_smaller_radius);
         mRoundedTop = new GradientDrawable();
-        int popupPrimaryColor = Themes.getAttrColor(context, R.attr.popupColorPrimary);
+        int popupPrimaryColor = surfaceEffect1;
         mRoundedTop.setColor(popupPrimaryColor);
         mRoundedTop.setCornerRadii(new float[]{mOutlineRadius, mOutlineRadius, mOutlineRadius,
                 mOutlineRadius, smallerRadius, smallerRadius, smallerRadius, smallerRadius});
@@ -167,15 +168,7 @@ public abstract class ArrowPopup<T extends ActivityContext> extends AbstractFloa
 
         mIterateChildrenTag = getContext().getString(R.string.popup_container_iterate_children);
 
-        if (mActivityContext.canUseMultipleShadesForPopup()) {
-            mColors = new int[]{
-                    getContext().getColor(R.color.popup_shade_first),
-                    getContext().getColor(R.color.popup_shade_second),
-                    getContext().getColor(R.color.popup_shade_third)
-            };
-        } else {
-            mColors = new int[]{getContext().getColor(R.color.materialColorSurfaceContainer)};
-        }
+        mColors = new int[]{surfaceEffect1, surfaceEffect1, surfaceEffect1};
     }
 
     public ArrowPopup(Context context, AttributeSet attrs) {

@@ -70,8 +70,8 @@
         <item name="pageIndicatorArrowBgColor">@color/page_indicator_arrow_bg_light</item>
         <item name="focusOutlineColor">@color/materialColorSecondaryFixed</item>
         <item name="focusInnerOutlineColor">@color/materialColorOnSecondaryFixedVariant</item>
-        <item name="folderPreviewColor">@color/folder_preview_light</item>
-        <item name="folderBackgroundColor">@color/folder_background_light</item>
+        <item name="folderPreviewColor">@color/customColorSurfaceEffect1</item>
+        <item name="folderBackgroundColor">@color/customColorSurfaceEffect1</item>
         <item name="folderIconBorderColor">?android:attr/colorPrimary</item>
         <item name="isFolderDarkText">true</item>
         <item name="folderTextColor">@color/folder_text_color_light</item>
@@ -140,8 +140,8 @@
         <item name="widgetsTheme">@style/WidgetContainerTheme.Dark</item>
         <item name="pageIndicatorDotColor">@color/page_indicator_dot_color_dark</item>
         <item name="pageIndicatorArrowBgColor">@color/page_indicator_arrow_bg_dark</item>
-        <item name="folderPreviewColor">@color/folder_preview_dark</item>
-        <item name="folderBackgroundColor">@color/folder_background_dark</item>
+        <item name="folderPreviewColor">@color/customColorSurfaceEffect1</item>
+        <item name="folderBackgroundColor">@color/customColorSurfaceEffect1</item>
         <item name="folderIconBorderColor">?android:attr/colorPrimary</item>
         <item name="isFolderDarkText">false</item>
         <item name="folderTextColor">@color/folder_text_color_dark</item>
@@ -186,10 +186,10 @@
     <style name="AllAppsBlurStyle" />
 
     <style name="FolderBlurStyle">
-        <item name="folderBackgroundColor">@color/customColorSurfaceEffect0</item>
+        <item name="folderBackgroundColor">@color/customColorSurfaceEffect1</item>
     </style>
     <style name="FolderBlurFallbackStyle">
-        <item name="folderBackgroundColor">@color/customColorSurfaceEffect0Fallback</item>
+        <item name="folderBackgroundColor">@color/customColorSurfaceEffect1</item>
     </style>
 
     <style name="HomeSettings.Theme" parent="@android:style/Theme.DeviceDefault.Settings">
