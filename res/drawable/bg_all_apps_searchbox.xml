@@ -15,6 +15,6 @@
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="@color/materialColorSurfaceContainerHighest" />
+    <solid android:color="@color/customColorSurfaceEffect1" />
     <corners android:radius="100dp" />
 </shape>

@@ -107,7 +107,6 @@ public class AppsSearchContainerLayout extends FrameLayout
     @Override
     protected void onFinishInflate() {
         super.onFinishInflate();
-        if (getBackground() != null) getBackground().mutate().setAlpha(75);
         mSearchInput = findViewById(R.id.search_box_input);
 
         ImageView gIcon = findViewById(R.id.g_icon);
