@@ -37,8 +37,9 @@
             launcher:iconTextSize="17.0"
             launcher:allAppsIconSize="60.0"
             launcher:allAppsIconTextSize="14.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
+            launcher:allAppsBorderSpaceHorizontal="16"
+            launcher:allAppsBorderSpaceVertical="10"
+            launcher:allAppsCellHeight="96"
             launcher:canBeDefault="true" />
 
         <display-option
@@ -49,8 +50,9 @@
             launcher:iconTextSize="17.0"
             launcher:allAppsIconSize="60"
             launcher:allAppsIconTextSize="14.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
+            launcher:allAppsBorderSpaceHorizontal="16"
+            launcher:allAppsBorderSpaceVertical="10"
+            launcher:allAppsCellHeight="96"
             launcher:canBeDefault="true" />
 
     </grid-option>
@@ -75,8 +77,9 @@
             launcher:iconTextSize="15.0"
             launcher:allAppsIconSize="60"
             launcher:allAppsIconTextSize="14.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
+            launcher:allAppsBorderSpaceHorizontal="16"
+            launcher:allAppsBorderSpaceVertical="10"
+            launcher:allAppsCellHeight="96"
             launcher:canBeDefault="true" />
 
         <display-option
@@ -87,8 +90,9 @@
             launcher:iconTextSize="15.0"
             launcher:allAppsIconSize="60"
             launcher:allAppsIconTextSize="14.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
+            launcher:allAppsBorderSpaceHorizontal="16"
+            launcher:allAppsBorderSpaceVertical="10"
+            launcher:allAppsCellHeight="96"
             launcher:canBeDefault="true" />
 
     </grid-option>
@@ -112,8 +116,9 @@
             launcher:minHeightDps="420"
             launcher:iconImageSize="65"
             launcher:iconTextSize="13.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
+            launcher:allAppsBorderSpaceHorizontal="16"
+            launcher:allAppsBorderSpaceVertical="10"
+            launcher:allAppsCellHeight="96"
             launcher:canBeDefault="true" />
 
         <display-option
@@ -122,8 +127,9 @@
             launcher:minHeightDps="450"
             launcher:iconImageSize="65"
             launcher:iconTextSize="13.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
+            launcher:allAppsBorderSpaceHorizontal="16"
+            launcher:allAppsBorderSpaceVertical="10"
+            launcher:allAppsCellHeight="96"
             launcher:canBeDefault="true" />
 
         <display-option
@@ -132,8 +138,9 @@
             launcher:minHeightDps="491.33"
             launcher:iconImageSize="65"
             launcher:iconTextSize="13.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
+            launcher:allAppsBorderSpaceHorizontal="16"
+            launcher:allAppsBorderSpaceVertical="10"
+            launcher:allAppsCellHeight="96"
             launcher:canBeDefault="true" />
 
         <display-option
@@ -142,8 +149,9 @@
             launcher:minHeightDps="567"
             launcher:iconImageSize="65"
             launcher:iconTextSize="13.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
+            launcher:allAppsBorderSpaceHorizontal="16"
+            launcher:allAppsBorderSpaceVertical="10"
+            launcher:allAppsCellHeight="96"
             launcher:canBeDefault="true" />
 
         <display-option
@@ -152,8 +160,9 @@
             launcher:minHeightDps="567"
             launcher:iconImageSize="65"
             launcher:iconTextSize="13.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
+            launcher:allAppsBorderSpaceHorizontal="16"
+            launcher:allAppsBorderSpaceVertical="10"
+            launcher:allAppsCellHeight="96"
             launcher:canBeDefault="true" />
 
     </grid-option>
@@ -177,8 +186,9 @@
             launcher:minHeightDps="694"
             launcher:iconImageSize="56"
             launcher:iconTextSize="12.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
+            launcher:allAppsBorderSpaceHorizontal="16"
+            launcher:allAppsBorderSpaceVertical="10"
+            launcher:allAppsCellHeight="96"
             launcher:canBeDefault="true" />
 
         <display-option
@@ -187,8 +197,9 @@
             launcher:minHeightDps="694"
             launcher:iconImageSize="56"
             launcher:iconTextSize="12.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
+            launcher:allAppsBorderSpaceHorizontal="16"
+            launcher:allAppsBorderSpaceVertical="10"
+            launcher:allAppsCellHeight="96"
             launcher:canBeDefault="true" />
 
         <display-option
@@ -197,8 +208,9 @@
             launcher:minHeightDps="400"
             launcher:iconImageSize="48"
             launcher:iconTextSize="12.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
+            launcher:allAppsBorderSpaceHorizontal="16"
+            launcher:allAppsBorderSpaceVertical="10"
+            launcher:allAppsCellHeight="96"
             launcher:canBeDefault="true" />
 
     </grid-option>
@@ -220,8 +232,9 @@
             launcher:minHeightDps="694"
             launcher:iconImageSize="56"
             launcher:iconTextSize="12.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
+            launcher:allAppsBorderSpaceHorizontal="16"
+            launcher:allAppsBorderSpaceVertical="10"
+            launcher:allAppsCellHeight="96"
             launcher:canBeDefault="true" />
 
     </grid-option>
@@ -243,8 +256,9 @@
             launcher:minHeightDps="694"
             launcher:iconImageSize="56"
             launcher:iconTextSize="12.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
+            launcher:allAppsBorderSpaceHorizontal="16"
+            launcher:allAppsBorderSpaceVertical="10"
+            launcher:allAppsCellHeight="96"
             launcher:canBeDefault="true" />
 
     </grid-option>
@@ -360,8 +374,9 @@
             launcher:minHeightDps="694"
             launcher:iconImageSize="48"
             launcher:iconTextSize="12.0"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
+            launcher:allAppsBorderSpaceHorizontal="16"
+            launcher:allAppsBorderSpaceVertical="10"
+            launcher:allAppsCellHeight="96"
             launcher:canBeDefault="true" />
 
     </grid-option>
@@ -401,8 +416,9 @@
             launcher:iconImageSize="57"
             launcher:iconSizeLandscape="59"
             launcher:iconTextSize="12"
-            launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104"
+            launcher:allAppsBorderSpaceHorizontal="16"
+            launcher:allAppsBorderSpaceVertical="10"
+            launcher:allAppsCellHeight="96"
             launcher:canBeDefault="true" />
 
     </grid-option>

@@ -126,8 +126,8 @@
     <dimen name="all_apps_header_pill_corner_radius">12dp</dimen>
     <dimen name="all_apps_header_tab_height">48dp</dimen>
     <dimen name="all_apps_tabs_indicator_height">2dp</dimen>
-    <dimen name="all_apps_header_top_margin">48dp</dimen>
-    <dimen name="all_apps_header_top_padding">48dp</dimen>
+    <dimen name="all_apps_header_top_margin">40dp</dimen>
+    <dimen name="all_apps_header_top_padding">52dp</dimen>
     <!-- influences header protection drawn height below personal/work tabs -->
     <!-- if app icons are appearing above the protection rectangle, or if they are shifted below
          it and cropped at the top, try adjusting this -->
